@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wajid Abaya Billing</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",Arial,sans-serif;color:#17202a;background:#f3f5f7}
+*{box-sizing:border-box}body{margin:0;padding:16px}.wrap{max-width:900px;margin:auto}
+header{background:#172f4d;color:white;padding:18px;border-radius:14px;margin-bottom:14px}
+h1{font-size:24px;margin:0 0 6px}header p{margin:4px 0;font-size:14px}
+.card{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #14213d10}
+h2{font-size:19px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:14px;margin-bottom:5px}input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{border:0;border-radius:9px;padding:11px 16px;font-size:15px;font-weight:600;background:#1769aa;color:white;margin:8px 4px 0 0}
+button.secondary{background:#526477}button.danger{background:#a83232}
+.actions{display:flex;flex-wrap:wrap;gap:6px}.muted{color:#607080;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#eef4fa;padding:12px;border-radius:10px}.stat b{display:block;font-size:19px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid #e5e7eb;text-align:right;vertical-align:top}
+.tablewrap{overflow-x:auto}.hidden{display:none}.total{font-weight:700;font-size:18px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}body{padding:9px}}
+@media print{body{background:white;padding:0}.no-print,#authCard,#summary,#history{display:none!important}.card{box-shadow:none;border:0}#receipt{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Wajid Abaya</h1>
+<p>بلنگ اور خرچہ ریکارڈ</p>
+<p>ڈائریکٹر: واجد حسین | 03007315327</p>
+<p>پروپرائٹر: M. Rashid | 03057808172 &nbsp; | &nbsp; خالد حسین | 03085755637</p>
+<p>چونگی نمبر 21، بلال چوک، ملتان</p>
+</header>
+
+<section class="card" id="authCard">
+<h2>اکاؤنٹ لاگ اِن</h2>
+<p class="muted">پہلی مرتبہ اپنا ای میل اور پاس ورڈ درج کرکے اکاؤنٹ بنائیں۔ بعد میں اسی سے لاگ اِن کریں۔</p>
+<div class="grid">
+<div><label>ای میل</label><input id="email" type="email" autocomplete="username" placeholder="اپنا ای میل"></div>
+<div><label>پاس ورڈ (کم از کم 6 حروف)</label><input id="password" type="password" autocomplete="current-password" placeholder="پاس ورڈ"></div>
+</div>
+<div class="actions"><button id="signupBtn">نیا اکاؤنٹ بنائیں</button><button id="loginBtn" class="secondary">لاگ اِن</button></div>
+<p id="authMsg" class="muted"></p>
+</section>
+
+<section class="card hidden" id="appCard">
+<div class="actions no-print" style="justify-content:space-between;align-items:center">
+<span id="userLabel" class="muted"></span><button id="logoutBtn" class="secondary">لاگ آؤٹ</button>
+</div>
+<section id="summary">
+<h2>آج کا حساب</h2>
+<div class="stats">
+<div class="stat">آج کے بل<b id="todaySales">Rs 0</b></div>
+<div class="stat">آج کا خرچہ<b id="todayExpense">Rs 0</b></div>
+<div class="stat">خرچے کے بعد رقم<b id="todayNet">Rs 0</b></div>
+</div>
+</section>
+<section class="card">
+<h2>نیا بل بنائیں</h2>
+<div class="grid">
+<div><label>بل نمبر</label><input id="billNo" placeholder="خودکار" readonly></div>
+<div><label>تاریخ</label><input id="billDate" type="date"></div>
+<div><label>گاہک کا نام</label><input id="customerName" placeholder="گاہک کا نام"></div>
+<div><label>موبائل نمبر</label><input id="customerPhone" inputmode="tel" placeholder="03XXXXXXXXX"></div>
+<div><label>آئٹم / تفصیل</label><input id="itemName" placeholder="مثلاً سوٹ"></div>
+<div><label>تعداد</label><input id="quantity" type="number" min="1" step="1" value="1"></div>
+<div><label>فی آئٹم قیمت (روپے)</label><input id="rate" type="number" min="0" step="0.01" value="0"></div>
+<div><label>کاریگر کا خرچہ (روپے)</label><input id="expense" type="number" min="0" step="0.01" value="0"></div>
+</div>
+<p>رقم: <span id="amountPreview">0</span> روپے</p>
+<p class="total">خرچہ منفی کرکے ٹوٹل: <span id="totalPreview">0</span> روپے</p>
+<div class="actions no-print"><button id="saveBtn">بل محفوظ کریں</button><button id="clearBtn" class="secondary">فارم صاف کریں</button></div>
+<p id="saveMsg" class="muted"></p>
+</section>
+<section class="card" id="history">
+<h2>پرانے بل</h2>
+<div class="tablewrap"><table><thead><tr><th>بل</th><th>گاہک</th><th>رقم</th><th>خرچہ</th><th>ٹوٹل</th><th>تاریخ</th></tr></thead><tbody id="billRows"></tbody></table></div>
+<p class="muted">بل اسی Firebase اکاؤنٹ میں محفوظ ہوں گے۔</p>
+</section>
+</section>
+<section class="card hidden" id="receipt">
+<h2>Wajid Abaya</h2><p>چونگی نمبر 21، بلال چوک، ملتان</p>
+<hr><div id="receiptContent"></div><p>شکریہ! دوبارہ تشریف لائیں۔</p>
+</section>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyABc--E4-QYVZcy0rG1pm6rVQJ-SqP9VME",
+  authDomain: "wajid-abaya-multan.firebaseapp.com",
+  projectId: "wajid-abaya-multan",
+  storageBucket: "wajid-abaya-multan.firebasestorage.app",
+  messagingSenderId: "800598082506",
+  appId: "1:800598082506:web:87e5186adf74665b4a4533",
+  measurementId: "G-NLPGZGJ7YH"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+$("billDate").value=today();
+function calc(){const amount=(Number($("quantity").value)||0)*(Number($("rate").value)||0);const total=amount-(Number($("expense").value)||0);$("amountPreview").textContent=money(amount);$("totalPreview").textContent=money(total);return {amount,total};}
+["quantity","rate","expense"].forEach(id=>$(id).addEventListener("input",calc));
+function newNo(){ $("billNo").value="WA-"+Date.now().toString().slice(-8); }
+newNo();
+$("signupBtn").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("authMsg").textContent="اکاؤنٹ بن گیا۔";}catch(e){$("authMsg").textContent=e.message;}};
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("authMsg").textContent="";}catch(e){$("authMsg").textContent=e.message;}};
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{if(user){$("authCard").classList.add("hidden");$("appCard").classList.remove("hidden");$("userLabel").textContent=user.email||"";await loadBills();}else{$("authCard").classList.remove("hidden");$("appCard").classList.add("hidden");}});
+$("clearBtn").onclick=()=>{["customerName","customerPhone","itemName"].forEach(id=>$(id).value="");$("quantity").value=1;$("rate").value=0;$("expense").value=0;$("billDate").value=today();newNo();calc();$("saveMsg").textContent="";};
+$("saveBtn").onclick=async()=>{const user=auth.currentUser;if(!user)return;const customerName=$("customerName").value.trim(),itemName=$("itemName").value.trim();if(!customerName||!itemName){$("saveMsg").textContent="گاہک کا نام اور آئٹم ضرور لکھیں۔";return;}const quantity=Number($("quantity").value)||0,rate=Number($("rate").value)||0,expense=Number($("expense").value)||0;const {amount,total}=calc();if(quantity<=0||rate<0||expense<0||total<0){$("saveMsg").textContent="تعداد درست لکھیں اور خرچہ رقم سے زیادہ نہ ہو۔";return;}
+try{const bill={billNo:$("billNo").value,customerName,customerPhone:$("customerPhone").value.trim(),itemName,quantity,rate,amount,expense,total,billDate:$("billDate").value,uid:user.uid,createdAt:serverTimestamp()};await addDoc(collection(db,"bills"),bill);$("saveMsg").textContent="بل محفوظ ہوگیا۔";$("receiptContent").innerHTML=`بل نمبر: ${bill.billNo}<br>تاریخ: ${bill.billDate}<br>گاہک: ${bill.customerName}<br>فون: ${bill.customerPhone||"-"}<br>آئٹم: ${bill.itemName}<br>تعداد: ${quantity}<br>فی قیمت: Rs ${money(rate)}<br>رقم: Rs ${money(amount)}<br>کاریگر خرچہ: Rs ${money(expense)}<h3>قابلِ وصول ٹوٹل: Rs ${money(total)}</h3>`;$("receipt").classList.remove("hidden");window.print();$("receipt").classList.add("hidden");$("clearBtn").click();await loadBills();}catch(e){$("saveMsg").textContent="محفوظ نہیں ہوا: "+e.message;}};
+async function loadBills(){try{const q=query(collection(db,"bills"),where("uid","==",auth.currentUser.uid));const snap=await getDocs(q);const rows=[];let sales=0,expenses=0;const d=today();snap.forEach(doc=>{const b=doc.data();if(b.uid!==auth.currentUser.uid)return;rows.push(b);if(b.billDate===d){sales+=Number(b.amount||0);expenses+=Number(b.expense||0);}});rows.sort((a,b)=>(b.billDate||"").localeCompare(a.billDate||""));$("billRows").innerHTML=rows.slice(0,100).map(b=>`<tr><td>${b.billNo||""}</td><td>${b.customerName||""}<br><small>${b.itemName||""}</small></td><td>${money(b.amount)}</td><td>${money(b.expense)}</td><td><b>${money(b.total)}</b></td><td>${b.billDate||""}</td></tr>`).join("")||'<tr><td colspan="6">ابھی کوئی بل محفوظ نہیں۔</td></tr>';$("todaySales").textContent="Rs "+money(sales);$("todayExpense").textContent="Rs "+money(expenses);$("todayNet").textContent="Rs "+money(sales-expenses);}catch(e){$("saveMsg").textContent="بل لوڈ نہیں ہوئے: "+e.message;}}
+calc();
+</script>
+</body></html>
